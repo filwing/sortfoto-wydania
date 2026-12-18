@@ -1,0 +1,17 @@
+name: Kopiuj wydanie
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  kopiuj:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pobierz assety
+        run: |
+          mkdir -p assety && cd assety
+          for f in RELEASES releases.win.json SegregatorZdjec-1.7.3-delta.nupkg SegregatorZdjec-1.7.3-full.nupkg SegregatorZdjec-win-Portable.zip SegregatorZdjec-win-Setup.exe; do curl -fsSL -O "https://github.com/filwing/segregator-zdjec/releases/download/v1.7.3/$f"; done
+          ls -la
+      - name: Utworz wydanie
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create v1.7.3 assety/* --repo filwing/sortfoto-wydania --title v1.7.3 --notes "Wydanie SortFoto v1.7.3"
